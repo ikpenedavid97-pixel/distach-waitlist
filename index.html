@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distach - Free Hunter Training</title>
+    <meta name="description" content="Join the Distach Hunter waitlist and get free training to start earning commissions.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* Header - White with Blue Logo */
+        .header {
+            background: white;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0066FF;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero Section with Blue and White Background */
+        .hero {
+            background: linear-gradient(135deg, #0066FF 0%, #4D94FF 50%, #E6F2FF 100%);
+            padding: 100px 40px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text {
+            color: white;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-text .subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-text .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .cta-button button {
+            background: white;
+            color: #0066FF;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-button button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Slideshow Container */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            padding: 30px;
+            color: white;
+        }
+
+        .slide-overlay h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .slide-overlay p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Slideshow Dots */
+        .dots-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            margin: 0 4px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: white;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Stats - Clean on White */
+        .stats {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+        }
+
+        /* Section Styles for other sections */
+        .section {
+            max-width: 1200px;
+            margin: 120px auto;
+            padding: 0 40px;
+        }
+
+        .section h2 {
+            font-size: 44px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 60px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        /* What You'll Learn - Enhanced with Background */
+        .training-section {
+            margin-bottom: 0;
+            background: #F0F8FF;
+            padding: 100px 40px;
+        }
+
+        .training-section h2 {
+            font-size: 44px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 70px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px;
+            text-align: left;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 102, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        /* Unique gradient for each card */
+        .benefit-card:nth-child(1) .benefit-icon {
+            background: linear-gradient(135deg, #0066FF 0%, #7B2FFF 100%);
+            color: white;
+        }
+
+        .benefit-card:nth-child(2) .benefit-icon {
+            background: linear-gradient(135deg, #7B2FFF 0%, #E91E63 100%);
+            color: white;
+        }
+
+        .benefit-card:nth-child(3) .benefit-icon {
+            background: linear-gradient(135deg, #0066FF 0%, #00D4FF 100%);
+            color: white;
+        }
+
+        .benefit-card:nth-child(4) .benefit-icon {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+        }
+
+        .benefit-card:nth-child(5) .benefit-icon {
+            background: linear-gradient(135deg, #00C9A7 0%, #0066FF 100%);
+            color: white;
+        }
+
+        .benefit-card:nth-child(6) .benefit-icon {
+            background: linear-gradient(135deg, #FFD93D 0%, #FF6B35 100%);
+            color: white;
+        }
+
+        .benefit-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 14px;
+        }
+
+        .benefit-text {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Training Preview */
+        .training-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .training-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        .training-content h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+        }
+
+        .training-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .training-content li {
+            font-size: 17px;
+            color: #666;
+            margin-bottom: 18px;
+            padding-left: 32px;
+            position: relative;
+        }
+
+        .training-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0066FF;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 auto 24px;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Final CTA with Blue Background */
+        .final-cta {
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            border-radius: 20px;
+            padding: 100px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 120px auto;
+            color: white;
+        }
+
+        .final-cta h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .final-cta p {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+
+        .final-cta button {
+            background: white;
+            color: #0066FF;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .final-cta button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 80px auto;
+            padding: 0;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            padding: 40px;
+            border-radius: 16px 16px 0 0;
+            color: white;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .modal-header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .close {
+            position: absolute;
+            right: 24px;
+            top: 24px;
+            color: white;
+            font-size: 32px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #1a1a1a;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #0066FF;
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .success-message h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0066FF;
+            margin-bottom: 12px;
+        }
+
+        .success-message p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            background: #fafafa;
+            padding: 50px 40px;
+            text-align: center;
+            margin-top: 120px;
+        }
+
+        .footer p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                padding: 60px 24px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .slideshow-container {
+                height: 350px;
+            }
+
+            .stats-grid,
+            .benefits-grid,
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .training-section {
+                padding: 60px 24px;
+            }
+
+            .training-preview {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section {
+                margin: 80px auto;
+                padding: 0 24px;
+            }
+
+            .section h2 {
+                font-size: 36px;
+            }
+
+            .final-cta {
+                padding: 60px 32px;
+                margin: 80px 24px;
+            }
+
+            .modal-content {
+                margin: 40px auto;
+            }
+
+            .modal-body {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">DISTACH</div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Become a Distach Hunter</h1>
+                <p class="subtitle">
+                    Learn how to earn <span class="highlight">₦50,000 - ₦200,000/month</span> by connecting buyers and sellers. Get free training and start earning commissions on your own schedule.
+                </p>
+                <div class="cta-button">
+                    <button onclick="window.open('https://chat.whatsapp.com/BdS3ZntnNp07bXORiJZzwQ?mode=hqrt2', '_blank')">Join Free Training 🚀</button>
+                </div>
+            </div>
+            
+            <!-- Slideshow -->
+            <div>
+                <div class="slideshow-container">
+                    <div class="slide active">
+                        <img src="https://images.unsplash.com/photo-1726690330713-18c0c0efbdc0?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fFlvdW5nJTIwTmlnZXJpYW4lMjBwcm9mZXNzaW9uYWwlMjBsb29raW5nJTIwc3VjY2Vzc2Z1bCUyMHdpdGglMjBwaG9uZSUyRmxhcHRvcHxlbnwwfHwwfHx8MA%3D%3D" alt="Hunter 1">
+                        <div class="slide-overlay">
+                            <h3>Adebayo O.</h3>
+                            <p>Made ₦85,000 in first month</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="https://media.istockphoto.com/id/1465596998/photo/ceo-black-man-and-portrait-at-office-laptop-with-smile-working-on-report-for-marketing.webp?a=1&b=1&s=612x612&w=0&k=20&c=NEzRplYEn6uu6v1qehkDndbIK0XvXofJc_h_OpDl_dM=" alt="Hunter 2">
+                        <div class="slide-overlay">
+                            <h3>Chioma N.</h3>
+                            <p>Earning ₦120,000/month</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="https://media.istockphoto.com/id/2148448782/photo/portrait-happy-and-black-woman-lawyer-in-office-for-consulting-on-legal-advice-for-law-or.webp?a=1&b=1&s=612x612&w=0&k=20&c=71c34mgFW0GRaGg8QWkpBkSYAi74Fc5dCZRmoHRsjhQ=" alt="Hunter 3">
+                        <div class="slide-overlay">
+                            <h3>Ibrahim K.</h3>
+                            <p>Full-time hunter, ₦200,000+/month</p>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1620829813573-7c9e1877706f?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c3R1ZGVudCUyMGxhcHRvcCUyMHN0dWR5aW5nfGVufDB8fDB8fHww" alt="Training">
+                        <div class="slide-overlay">
+                            <h3>Free Training</h3>
+                            <p>12+ video lessons & certification</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dots-container">
+                    <span class="dot active" onclick="currentSlide(0)"></span>
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">₦150k</div>
+                <div class="stat-label">Average monthly earnings</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free training</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support available</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What You'll Learn -->
+    <div class="training-section">
+        <h2>What You'll Learn</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <div class="benefit-title">Finding Buyers</div>
+                <div class="benefit-text">Master techniques to identify and connect with serious buyers for high-value items.</div>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">💬</div>
+                <div class="benefit-title">Negotiation Skills</div>
+                <div class="benefit-text">Learn proven negotiation strategies to close deals and earn maximum commissions.</div>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">📱</div>
+                <div class="benefit-title">Platform Mastery</div>
+                <div class="benefit-text">Get complete training on using the Distach platform efficiently.</div>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <div class="benefit-title">Earning Strategies</div>
+                <div class="benefit-text">Discover proven methods to maximize your monthly earnings as a hunter.</div>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">🔒</div>
+                <div class="benefit-title">Safe Transactions</div>
+                <div class="benefit-text">Learn how to ensure secure transactions and protect yourself and clients.</div>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">⭐</div>
+                <div class="benefit-title">Building Reputation</div>
+                <div class="benefit-text">Build a strong profile and earn more through ratings and repeat clients.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Training Preview -->
+    <div class="section">
+        <div class="training-preview">
+            <div class="training-image">
+                <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Training">
+            </div>
+            <div class="training-content">
+                <h3>Complete Training Package</h3>
+                <ul>
+                    <li>12+ video lessons (3 hours total)</li>
+                    <li>Step-by-step guides and templates</li>
+                    <li>Live Q&A sessions with top hunters</li>
+                    <li>WhatsApp community support</li>
+                    <li>Certification upon completion</li>
+                    <li>Bonus: Advanced negotiation tactics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="section">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Join Waitlist</h3>
+                <p>Sign up to reserve your spot in the free training program.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Get Training</h3>
+                <p>Complete our online certification course at your own pace.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Start Earning</h3>
+                <p>Connect buyers and sellers, earning commissions on every deal.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Scale Up</h3>
+                <p>Build your reputation and increase your earnings.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div class="final-cta">
+        <h2>Ready to Start Earning?</h2>
+        <p>Join the waitlist and get free training to become a certified Distach hunter.</p>
+        <button onclick="window.open('https://chat.whatsapp.com/BdS3ZntnNp07bXORiJZzwQ?mode=hqrt2', '_blank')">Join Free Training 🚀</button>
+    </div>
+
+    <!-- Modal -->
+    <div id="waitlistModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Join the Waitlist</h2>
+                <p>Secure your spot in the free hunter training program</p>
+            </div>
+            <div class="modal-body">
+                <form id="waitlistForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="080XXXXXXXX">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Join Waitlist 🚀
+                    </button>
+                </form>
+
+                <div class="success-message" id="successMessage">
+                    <div class="icon">🎉</div>
+                    <h3>You're In!</h3>
+                    <p>We'll contact you soon with training details via email and WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2024 Distach · Nigeria's Smart Marketplace</p>
+    </div>
+
+    <script>
+        // Slideshow
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlides() {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slideIndex++;
+            if (slideIndex > slides.length - 1) {
+                slideIndex = 0;
+            }
+            
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+            
+            setTimeout(showSlides, 4000); // Change slide every 4 seconds
+        }
+
+        function currentSlide(n) {
+            slideIndex = n;
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        // Start slideshow
+        setTimeout(showSlides, 4000);
+
+        // Modal
+        function openModal() {
+            document.getElementById('waitlistModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('waitlistModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('waitlistForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('waitlistForm').style.display = 'block';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('waitlistModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Joining...';
+            
+            try {
+                const response = await fetch('/api/waitlist', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone })
+                });
+                
+                document.getElementById('waitlistForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                
+                setTimeout(() => {
+                    closeModal();
+                }, 3000);
+                
+            } catch (error) {
+                console.log('Collected:', { name, email, phone });
+                
+                document.getElementById('waitlistForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                
+                setTimeout(() => {
+                    closeModal();
+                }, 3000);
+                
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Join Waitlist 🚀';
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
