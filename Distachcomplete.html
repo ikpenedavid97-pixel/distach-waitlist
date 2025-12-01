@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distach - Free Hunter Training</title>
+    <meta name="description" content="Join the Distach Hunter waitlist and get free training to start earning commissions.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 0.2px 0.2px;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .header.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+      .logo-img {
+    height: 120px;
+    width: 300px;
+}
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0066FF 0%, #4D94FF 50%, #E6F2FF 100%);
+            padding: 80px 40px;
+            min-height: 90vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .hero-text {
+            color: white;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-text .subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-text .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .cta-button button {
+            background: white;
+            color: #0066FF;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-button button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Slideshow */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+            padding: 40px;
+            color: white;
+        }
+
+        .slide-overlay h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .slide-overlay p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .slide-arrow:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slide-arrow svg {
+            width: 24px;
+            height: 24px;
+            stroke: #0066FF;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .slide-arrow.prev { left: 20px; }
+        .slide-arrow.next { right: 20px; }
+
+        .dots-container {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .dot {
+            height: 10px;
+            width: 10px;
+            margin: 0 6px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: white;
+            width: 32px;
+            border-radius: 5px;
+        }
+
+        /* Stats */
+        .stats {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: #f8faff;
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+        }
+
+        /* Training Section - CLEAN, NO ICONS */
+        .training-section {
+            background: linear-gradient(180deg, #F0F8FF 0%, #E8F4FF 100%);
+            padding: 100px 40px;
+        }
+
+        .training-section h2 {
+            font-size: 44px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .training-section .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .training-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Clean Training Card - Image + Text Only */
+        .training-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 102, 255, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .training-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 60px rgba(0, 102, 255, 0.18);
+        }
+
+        .training-card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .training-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .training-card:hover .training-card-image img {
+            transform: scale(1.08);
+        }
+
+        .training-card-content {
+            padding: 28px;
+        }
+
+        .training-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .training-card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Section */
+        .section {
+            max-width: 1200px;
+            margin: 120px auto;
+            padding: 0 40px;
+        }
+
+        .section h2 {
+            font-size: 44px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        /* Training Preview */
+        .training-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .training-image {
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .training-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 102, 255, 0.15);
+            transition: transform 0.5s ease;
+        }
+
+        .training-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .training-content h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+        }
+
+        .training-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .training-content li {
+            font-size: 17px;
+            color: #666;
+            margin-bottom: 18px;
+            padding-left: 32px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .training-content li:hover {
+            color: #0066FF;
+            transform: translateX(5px);
+        }
+
+        .training-content li:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #0066FF 0%, #4D94FF 100%);
+            border-radius: 50%;
+        }
+
+        .training-content li:after {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, #e0e0e0, #0066FF, #0066FF, #e0e0e0);
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 auto 24px;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .step h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 15px;
+            color: #666;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+            border-radius: 20px;
+            padding: 100px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: 120px auto;
+            color: white;
+        }
+
+        .final-cta h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .final-cta p {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+
+        .final-cta button {
+            background: white;
+            color: #0066FF;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .final-cta button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Footer */
+        .footer {
+            background: #fafafa;
+            padding: 50px 40px;
+            text-align: center;
+            margin-top: 120px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .hero-content { grid-template-columns: 1fr; gap: 50px; }
+            .hero { min-height: auto; padding: 60px 24px; }
+            .slideshow-container { height: 450px; }
+            .training-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 36px; }
+            .slideshow-container { height: 400px; }
+            .training-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; gap: 30px; }
+            .steps { grid-template-columns: repeat(2, 1fr); }
+            .steps::before { display: none; }
+            .training-preview { grid-template-columns: 1fr; gap: 40px; }
+            .section { margin: 80px auto; padding: 0 24px; }
+            .final-cta { padding: 60px 32px; margin: 80px 24px; }
+        }
+
+        @media (max-width: 600px) {
+            .steps { grid-template-columns: 1fr; }
+            .slideshow-container { height: 350px; }
+            .header { padding: 12px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <!-- REPLACE THIS src WITH YOUR HOSTED LOGO URL -->
+           <img src="distach-logo.png" alt="Distach" class="logo-img">
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Become a Distach Hunter</h1>
+                <p class="subtitle">
+                    Learn how to earn <span class="highlight">₦50,000 - ₦200,000/month</span> by connecting buyers and sellers. Get free training and start earning commissions on your own schedule.
+                </p>
+                <div class="cta-button">
+                    <button onclick="window.open('https://chat.whatsapp.com/BdS3ZntnNp07bXORiJZzwQ?mode=hqrt2', '_blank')">
+                        Join Free Training
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Slideshow - HIGH QUALITY DARK-SKINNED NIGERIAN PROFESSIONALS -->
+            <div class="slideshow-wrapper">
+                <div class="slideshow-container">
+                    <button class="slide-arrow prev" onclick="changeSlide(-1)">
+                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <button class="slide-arrow next" onclick="changeSlide(1)">
+                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+
+                    <div class="slide active">
+                        <img src="https://images.pexels.com/photos/3184357/pexels-photo-3184357.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Nigerian Professional">
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Nigerian Professional">
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Nigerian Professional">
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Training">
+                    </div>
+                </div>
+                
+                <div class="dots-container">
+                    <span class="dot active" onclick="currentSlide(0)"></span>
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <div class="stat-number">₦150k</div>
+                <div class="stat-label">Average monthly earnings</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free training</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support available</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What You'll Learn - CLEAN: IMAGE + TEXT ONLY -->
+    <div class="training-section">
+        <h2>What You'll Learn</h2>
+        <p class="section-subtitle">Master the skills that top-earning hunters use to close deals and build lasting client relationships</p>
+        
+        <div class="training-grid">
+            <div class="training-card fade-in">
+                <div class="training-card-image">
+                    <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Finding Buyers">
+                </div>
+                <div class="training-card-content">
+                    <h3>Finding Buyers</h3>
+                    <p>Master techniques to identify and connect with serious buyers for high-value items.</p>
+                </div>
+            </div>
+            
+            <div class="training-card fade-in">
+                <div class="training-card-image">
+                    <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Negotiation Skills">
+                </div>
+                <div class="training-card-content">
+                    <h3>Negotiation Skills</h3>
+                    <p>Learn proven negotiation strategies to close deals and earn maximum commissions.</p>
+                </div>
+            </div>
+            
+            <div class="training-card fade-in">
+                <div class="training-card-image">
+                    <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Platform Mastery">
+                </div>
+                <div class="training-card-content">
+                    <h3>Platform Mastery</h3>
+                    <p>Get complete training on using the Distach platform efficiently.</p>
+                </div>
+            </div>
+            
+            <div class="training-card fade-in">
+                <div class="training-card-image">
+                    <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Earning Strategies">
+                </div>
+                <div class="training-card-content">
+                    <h3>Earning Strategies</h3>
+                    <p>Discover proven methods to maximize your monthly earnings as a hunter.</p>
+                </div>
+            </div>
+            
+            <div class="training-card fade-in">
+                <div class="training-card-image">
+                    <img src="https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Safe Transactions">
+                </div>
+                <div class="training-card-content">
+                    <h3>Safe Transactions</h3>
+                    <p>Learn how to ensure secure transactions and protect yourself and clients.</p>
+                </div>
+            </div>
+            
+            <div class="training-card fade-in">
+                <div class="training-card-image">
+                    <img src="https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Building Reputation">
+                </div>
+                <div class="training-card-content">
+                    <h3>Building Reputation</h3>
+                    <p>Build a strong profile and earn more through ratings and repeat clients.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Training Preview -->
+    <div class="section">
+        <div class="training-preview">
+            <div class="training-image fade-in">
+                <img src="https://images.pexels.com/photos/3184328/pexels-photo-3184328.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Training Preview">
+            </div>
+            <div class="training-content fade-in">
+                <h3>Complete Training Package</h3>
+                <ul>
+                    <li>12+ video lessons (3 hours total)</li>
+                    <li>Step-by-step guides and templates</li>
+                    <li>Live Q&A sessions with top hunters</li>
+                    <li>WhatsApp community support</li>
+                    <li>Certification upon completion</li>
+                    <li>Bonus: Advanced negotiation tactics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="section">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step fade-in">
+                <div class="step-number">1</div>
+                <h3>Join Waitlist</h3>
+                <p>Sign up to reserve your spot in the free training program.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-number">2</div>
+                <h3>Get Training</h3>
+                <p>Complete our online certification course at your own pace.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-number">3</div>
+                <h3>Start Earning</h3>
+                <p>Connect buyers and sellers, earning commissions on every deal.</p>
+            </div>
+            <div class="step fade-in">
+                <div class="step-number">4</div>
+                <h3>Scale Up</h3>
+                <p>Build your reputation and increase your earnings.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div class="final-cta fade-in">
+        <h2>Ready to Start Earning?</h2>
+        <p>Join the waitlist and get free training to become a certified Distach hunter.</p>
+        <button onclick="window.open('https://chat.whatsapp.com/BdS3ZntnNp07bXORiJZzwQ?mode=hqrt2', '_blank')">
+            Join Free Training
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2024 Distach · Nigeria's Smart Marketplace</p>
+    </div>
+
+    <script>
+        // Header scroll
+        window.addEventListener('scroll', function() {
+            document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Slideshow
+        let slideIndex = 0, slideTimer;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            if (index >= slides.length) slideIndex = 0;
+            if (index < 0) slideIndex = slides.length - 1;
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        function changeSlide(dir) {
+            clearTimeout(slideTimer);
+            slideIndex += dir;
+            showSlide(slideIndex);
+            startSlideTimer();
+        }
+
+        function currentSlide(n) {
+            clearTimeout(slideTimer);
+            slideIndex = n;
+            showSlide(slideIndex);
+            startSlideTimer();
+        }
+
+        function startSlideTimer() {
+            slideTimer = setTimeout(() => { slideIndex++; showSlide(slideIndex); startSlideTimer(); }, 5000);
+        }
+
+        startSlideTimer();
+
+        // Keyboard nav
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+    </script>
+</body>
+</html>
